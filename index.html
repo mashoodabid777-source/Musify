@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09070f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Musify">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Musify — Your Music, Your World</title>
+<style>
+:root{color-scheme:dark;--bg:#09070f;--panel:#151020;--panel2:#211632;--purple:#9b5cff;--pink:#d66bff;--muted:#a79ab7;--white:#f8f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#32164f 0,transparent 40%),var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:105px}
+header{padding:22px 20px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#09070fe8;backdrop-filter:blur(16px);z-index:4}
+.brand{font-weight:900;letter-spacing:3px;font-size:21px}.brand span{color:var(--purple)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+main{max-width:720px;margin:auto;padding:8px 18px 30px}
+h1{font-size:27px;margin:12px 0 5px} .sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.hero{background:linear-gradient(130deg,#43206a,#21132f 60%,#171020);border:1px solid #7541a455;border-radius:22px;padding:20px;margin:10px 0 22px;box-shadow:0 14px 45px #0005}
+.hero small{color:#e1c9ff;letter-spacing:2px;font-weight:700}.hero h2{font-size:25px;margin:10px 0 6px}.hero p{font-size:13px;color:#d8cce6;line-height:1.5;margin:0}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.sectionhead h3{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:14px;background:linear-gradient(120deg,var(--purple),var(--pink));color:white;font-weight:800;padding:13px 16px;font-size:13px;cursor:pointer}
+.btn.secondary{background:#241a32;border:1px solid #49345f;color:#eadcff}.btn.small{padding:9px 12px;border-radius:11px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+input[type=search]{width:100%;background:#171120;border:1px solid #38294a;border-radius:13px;padding:14px;color:white;font-size:14px;outline:none}
+input[type=file]{display:none}
+.songlist{display:flex;flex-direction:column;gap:9px}
+.song{display:flex;align-items:center;gap:12px;background:#151020;border:1px solid #ffffff0b;border-radius:15px;padding:10px}
+.art{width:47px;height:47px;flex:0 0 47px;border-radius:12px;background:linear-gradient(140deg,#6d36a5,#21142e);display:grid;place-items:center;font-size:21px}
+.songinfo{min-width:0;flex:1}.songtitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.artist{font-size:11px;color:var(--muted);margin-top:4px}
+.iconbtn{border:0;background:#2a1d3b;color:#e7d6ff;width:35px;height:35px;border-radius:50%;font-size:16px}
+.empty{border:1px dashed #554167;border-radius:16px;padding:24px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+.player{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:10px 15px calc(10px + env(safe-area-inset-bottom));background:#100b19f2;border-top:1px solid #50376a66;backdrop-filter:blur(20px)}
+.playerinner{max-width:720px;margin:auto;display:flex;align-items:center;gap:12px}
+.miniart{width:43px;height:43px;border-radius:11px;background:linear-gradient(140deg,#8d4de0,#21142e);display:grid;place-items:center}
+.now{min-width:0;flex:1}.now b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now span{font-size:10px;color:var(--muted)}
+.play{width:42px;height:42px;border:0;border-radius:50%;background:#a35cff;color:white;font-size:18px}
+#progress{width:100%;accent-color:#b36bff;margin:7px 0 0}
+nav{position:fixed;z-index:5;bottom:78px;left:50%;transform:translateX(-50%);display:flex;gap:5px;background:#171020ed;border:1px solid #49345f;border-radius:18px;padding:6px;backdrop-filter:blur(15px)}
+nav button{border:0;background:transparent;color:#bcaecb;padding:9px 13px;border-radius:12px;font-size:11px}
+nav button.active{background:#39234f;color:white}
+.notice{font-size:11px;color:#9f91ad;line-height:1.5;margin-top:15px}
+.toast{position:fixed;z-index:10;top:75px;left:50%;transform:translateX(-50%);background:#342148;border:1px solid #8752b9;color:white;padding:11px 15px;border-radius:12px;font-size:12px;display:none;max-width:90%;text-align:center}
+@media(min-width:600px){body{padding-bottom:95px}nav{bottom:78px}.hero{padding:26px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">MUSI<span>FY</span></div><div class="tag">YOUR MUSIC. YOUR WORLD.</div></div><div class="muted" id="status">● OFFLINE READY</div></header>
+<main>
+  <section id="home">
+    <h1>Good music, good mood.</h1><p class="sub">Your personal music space.</p>
+    <div class="hero"><small>WELCOME TO MUSIFY</small><h2>Your sound. Your space.</h2><p>Add audio files from your iPhone or computer. Musify keeps them in its own library so you can play them again without internet.</p>
+      <div class="actions"><button class="btn" id="addTop">＋ Add your music</button><button class="btn secondary" id="browseTop">Browse library</button></div>
+    </div>
+    <div class="sectionhead"><h3>Recently added</h3><span class="muted" id="total">0 songs</span></div>
+    <div id="recent" class="songlist"></div>
+  </section>
+  <section id="library" hidden>
+    <h1>Your library</h1><p class="sub">Music saved on this device.</p>
+    <input type="search" id="search" placeholder="Search songs or artists">
+    <div class="sectionhead"><h3>All songs</h3><button class="btn small" id="addLibrary">＋ Add music</button></div>
+    <div id="songs" class="songlist"></div>
+  </section>
+  <section id="favourites" hidden>
+    <h1>Favourites</h1><p class="sub">The songs you love.</p><div id="favs" class="songlist"></div>
+  </section>
+  <p class="notice">Musify stores imported audio inside this browser on this device. Keep your original music files as a backup. Streaming services and online catalogues are not included in this starter version.</p>
+</main>
+<nav>
+  <button class="active" data-tab="home">⌂ Home</button><button data-tab="library">▤ Library</button><button data-tab="favourites">♡ Favourites</button>
+</nav>
+<div class="player">
+  <div class="playerinner"><div class="miniart">♫</div><div class="now"><b id="nowTitle">Choose a song</b><span id="nowArtist">Your library is waiting</span></div><button class="play" id="playBtn">▶</button></div>
+  <input id="progress" type="range" min="0" max="100" value="0">
+</div>
+<div class="toast" id="toast"></div>
+<input id="fileInput" type="file" accept="audio/*" multiple>
+<audio id="audio"></audio>
+<script>
+const DB_NAME='musify-db', STORE='tracks';
+let db, tracks=[], currentId=null, currentUrl=null, activeTab='home';
+const $=id=>document.getElementById(id), audio=$('audio');
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2600)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function allTracks(){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function saveTrack(track){return new Promise((resolve,reject)=>{const req=db.transaction(STORE,'readwrite').objectStore(STORE).add(track);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function updateTrack(track){return new Promise((resolve,reject)=>{const req=db.transaction(STORE,'readwrite').objectStore(STORE).put(track);req.onsuccess=resolve;req.onerror=()=>reject(req.error)})}
+function removeTrack(id){return new Promise((resolve,reject)=>{const req=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);req.onsuccess=resolve;req.onerror=()=>reject(req.error)})}
+function niceName(name){return name.replace(/\.[^/.]+$/,'').replace(/[_-]/g,' ')}
+function songRow(t){const row=document.createElement('div');row.className='song';row.innerHTML=`<div class="art">♫</div><div class="songinfo"><div class="songtitle"></div><div class="artist">On this device</div></div><button class="iconbtn fav" aria-label="Favourite">♡</button><button class="iconbtn playone" aria-label="Play">▶</button>`;
+ row.querySelector('.songtitle').textContent=t.title;row.querySelector('.fav').textContent=t.fav?'♥':'♡';row.querySelector('.fav').onclick=async()=>{t.fav=!t.fav;await updateTrack(t);await refresh()};row.querySelector('.playone').onclick=()=>play(t.id);return row}
+function render(){
+ $('total').textContent=`${tracks.length} song${tracks.length===1?'':'s'}`;
+ const recent=$('recent'),list=$('songs'),favs=$('favs');recent.innerHTML=list.innerHTML=favs.innerHTML='';
+ const q=($('search').value||'').toLowerCase();
+ const filtered=tracks.filter(t=>t.title.toLowerCase().includes(q));
+ (tracks.slice(-4).reverse()).forEach(t=>recent.append(songRow(t)));
+ filtered.slice().reverse().forEach(t=>list.append(songRow(t)));
+ tracks.filter(t=>t.fav).slice().reverse().forEach(t=>favs.append(songRow(t)));
+ if(!tracks.length){recent.innerHTML='<div class="empty">Your music collection starts here.<br>Tap <b>Add your music</b> to import audio files.</div>';list.innerHTML='<div class="empty">No songs yet. Add audio files from your device.</div>'}
+ if(!tracks.some(t=>t.fav))favs.innerHTML='<div class="empty">No favourites yet. Tap ♡ beside a song to save it here.</div>';
+}
+async function refresh(){tracks=await allTracks();render()}
+async function addFiles(files){
+ let count=0;
+ for(const file of files){if(!file.type.startsWith('audio/'))continue;await saveTrack({title:niceName(file.name),blob:file,type:file.type,fav:false,added:Date.now()});count++}
+ await refresh();toast(count?`${count} song${count===1?'':'s'} added to your offline library.`:'No supported audio files selected.');
+}
+$('addTop').onclick=$('addLibrary').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+$('browseTop').onclick=()=>showTab('library');
+$('search').oninput=render;
+function showTab(tab){activeTab=tab;['home','library','favourites'].forEach(x=>$(x).hidden=x!==tab);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+async function play(id){const t=tracks.find(x=>x.id===id);if(!t)return;if(currentUrl)URL.revokeObjectURL(currentUrl);currentId=id;currentUrl=URL.createObjectURL(t.blob);audio.src=currentUrl;try{await audio.play();$('playBtn').textContent='Ⅱ'}catch(e){toast('Tap play to start audio playback.')} $('nowTitle').textContent=t.title;$('nowArtist').textContent='Saved offline on this device'}
+$('playBtn').onclick=async()=>{if(!currentId){if(tracks[0])play(tracks[0].id);else toast('Add a song first.');return}if(audio.paused){try{await audio.play();$('playBtn').textContent='Ⅱ'}catch(e){}}else{audio.pause();$('playBtn').textContent='▶'}};
+audio.onplay=()=>$('playBtn').textContent='Ⅱ';audio.onpause=()=>$('playBtn').textContent='▶';
+audio.ontimeupdate=()=>{if(audio.duration)$('progress').value=audio.currentTime/audio.duration*100};
+$('progress').oninput=()=>{if(audio.duration)audio.currentTime=$('progress').value/100*audio.duration};
+audio.onended=()=>{const i=tracks.findIndex(t=>t.id===currentId);if(tracks[i+1])play(tracks[i+1].id);else $('playBtn').textContent='▶'};
+(async()=>{try{db=await openDB();await refresh();if('serviceWorker'in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').then(()=>$('status').textContent='● APP CACHED').catch(()=>$('status').textContent='● READY')}else $('status').textContent='● LOCAL LIBRARY'}catch(e){toast('Storage could not start. Please open Musify from its website address.')}})();
+</script>
+</body>
+</html>
